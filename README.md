@@ -28,7 +28,7 @@ repo sync -j$(nproc)
 | 目录 | 对应仓库 | 用途 |
 | --- | --- | --- |
 | `kernel/` | `linux-6.18.y` | 统一 Linux 6.18.y 主线内核源码 |
-| `tf-a/` | `trusted-firmware-a` | 上游 TF-A `BL31`（DVB-IP100x 的 PSCI 1.1 / CVPM-2 / ADVCA SiP） |
+| `tf-a/` | `trusted-firmware-a` | 上游 TF-A `BL31`（Hi3798CV200 / Hi3798MV310 / GK6323V100C 统一 PSCI 1.1 运行时） |
 | `drivers-ext/mt7668/` | `mt7668` | HG680-KA 外部无线驱动源码 |
 | `ffmpeg/` | `FFmpeg`（`9.1` 分支） | HiVXE / MSO9385 硬件加速 FFmpeg 9.1 |
 | `scripts/` | `build` | 编译与在线更新包打包脚本（根目录自动链接 `build.sh`） |
@@ -50,8 +50,8 @@ repo sync -j$(nproc)
 # 如需同时编译 1004 两个射频变体（共享一次内核编译）
 ./build.sh --target kernel --boards 1004
 
-# Hi3798CV200 默认使用 TF-A BL31；如需回退旧版自研 EL3 监控器
-./build.sh --target kernel --boards 1004-r858 --el3 legacy
+# Hi3798CV200 / Hi3798MV310 / GK6323V100C 默认均使用开源 TF-A BL31；如需回退旧版引导
+./build.sh --target kernel --boards 1004-r858,hg680ka,cm311-5s --el3 legacy
 ```
 
 ### 编译 HiVXE FFmpeg 9.1
@@ -74,7 +74,8 @@ repo sync -j$(nproc)
 | `1004-r858` | Hi3798CV200 | 歌华 DVB-IP1004（双路 Hi3130+R858） | `update-1004-r858-<ver>-<date>.tar.gz` |
 | `1006` | Hi3798CV200 | 歌华 DVB-IP1006（MxL214C） | `update-1006-<ver>-<date>.tar.gz` |
 | `hg680ka` | Hi3798MV310 | 烽火 HG680-KA（含 `wlan_mt7668.ko`） | `update-hg680ka-<ver>-<date>.tar.gz` |
-| `cm311-5s` | GK6323V100C | 中国移动 CM311-5S-ZG | `update-cm311-5s-<ver>-<date>.tar.gz` |
+| `hg680kb` | Hi3798MV310 | 烽火 HG680-KB | `update-hg680kb-<ver>-<date>.tar.gz` |
+| `cm311-5s` | GK6323V100C | 中国移动 CM311-5S-ZG（另产出 `bl31.bin` 与 `kernel-bundle.uImage`） | `update-cm311-5s-<ver>-<date>.tar.gz` |
 | `cm311-3` | MSO9385 | 中国移动 CM311-3（YST） | `update-cm311-3-<ver>-<date>.tar.gz` |
 
 > 使用 `--boards 1004` 会自动同时生成 `update-1004-mxl214-*.tar.gz` 与 `update-1004-r858-*.tar.gz`。
