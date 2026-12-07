@@ -75,7 +75,7 @@ repo sync -j$(nproc)
 | `1006` | Hi3798CV200 | 歌华 DVB-IP1006（MxL214C） | `update-1006-<ver>-<date>.tar.gz` |
 | `hg680ka` | Hi3798MV310 | 烽火 HG680-KA（含 `wlan_mt7668.ko`） | `update-hg680ka-<ver>-<date>.tar.gz` |
 | `hg680kb` | Hi3798MV310 | 烽火 HG680-KB | `update-hg680kb-<ver>-<date>.tar.gz` |
-| `cm311-5s` | GK6323V100C | 中国移动 CM311-5S-ZG（另产出 `bl31.bin` 与 `kernel-bundle.uImage`） | `update-cm311-5s-<ver>-<date>.tar.gz` |
+| `cm311-5s` | GK6323V100C | 中国移动 CM311-5S-ZG | `update-cm311-5s-<ver>-<date>.tar.gz` |
 | `cm311-3` | MSO9385 | 中国移动 CM311-3（YST） | `update-cm311-3-<ver>-<date>.tar.gz` |
 
 > 使用 `--boards 1004` 会自动同时生成 `update-1004-mxl214-*.tar.gz` 与 `update-1004-r858-*.tar.gz`。
