@@ -99,5 +99,5 @@ python3 scripts/updates.py \
 ## 4. 文档与发布页
 
 - **平台与机型文档**：[Hi3798CV200](https://github.com/HiSilicon-Development/Hi3798Cv200) · [MSO9385](https://github.com/HiSilicon-Development/MSO9385) · [GK6323V100C](https://github.com/HiSilicon-Development/GK6323V100C) · [HiVXE 2.0](https://github.com/HiSilicon-Development/HiVXE-2.0)
-- **官方 APT 仓库（DVB-IP 在线更新与 Kodi 插件源）**：[HiSilicon-Development/repo](https://github.com/HiSilicon-Development/repo)（`https://hisilicon-development.github.io/repo`）
-- **成品刷机包发布页**：[HiSilicon-Development/firmware Releases](https://github.com/HiSilicon-Development/firmware/releases)
+- **官方 APT 软件源（内核/头文件与组件更新）**：[HiSilicon-Development/repo](https://github.com/HiSilicon-Development/repo)（`https://hisilicon-development.github.io/repo`，`dvbip-*` 仅限 DVBIP-1001/1002/1004/1006）
+- **首次完整线刷包**：[HiSilicon-Development/firmware Releases](https://github.com/HiSilicon-Development/firmware/releases/latest)
